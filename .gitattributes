@@ -1,0 +1,2 @@
+# Windows 의 Git 이 받을 때 줄 끝을 CRLF 로 바꾸지 않게 한다. bin 의 #!/usr/bin/env node 줄이 깨진다
+* text=auto eol=lf

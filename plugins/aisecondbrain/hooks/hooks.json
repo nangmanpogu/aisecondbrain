@@ -1,0 +1,27 @@
+{
+  "description": "AI SECOND BRAIN 훅. 세션을 열 때 할 일 규칙을 넣고, 프롬프트의 할 일 번호(SB-N)를 잡아 그 일의 내용을 넣는다. 연결 전이거나 실패하면 아무것도 막지 않는다.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/aisecondbrain\" hook session",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/bin/aisecondbrain\" hook prompt",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
