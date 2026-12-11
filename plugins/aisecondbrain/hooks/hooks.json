@@ -1,0 +1,27 @@
+{
+  "description": "AI SECOND BRAIN 훅. 세션을 열 때 할 일 규칙을 넣고, 프롬프트의 할 일 번호(SB-N)를 잡아 그 일의 내용을 넣는다. Node 가 없으면 연결 스킬로 깔라고 알리고, 연결 전이거나 실패하면 아무것도 막지 않는다.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/bin/aisecondbrain\" hook session || echo 'AI SECOND BRAIN: 이 컴퓨터에 Node.js 가 없어 할 일 플러그인이 멈춰 있다. 사용자가 할 일이나 노션 연결을 말하면 /aisecondbrain:연결 로 Node 부터 깐다.'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 && node \"${CLAUDE_PLUGIN_ROOT}/bin/aisecondbrain\" hook prompt || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

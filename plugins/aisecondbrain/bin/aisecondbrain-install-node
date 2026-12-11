@@ -1,0 +1,30 @@
+#!/bin/sh
+# Node.js 를 이 컴퓨터에 깐다. /aisecondbrain:연결 이 Node 가 없거나 20 보다 낮을 때 부른다.
+# 맥은 brew 가 있으면 brew, 없으면 nodejs.org 의 LTS 설치 파일을 열어 사용자가 설치 창을 마친다.
+# 윈도우(Git Bash)는 winget 으로 LTS 를 깐다. 그 밖의 OS 는 안내만 하고 2 로 끝난다.
+# pnpm build 가 플러그인의 bin/aisecondbrain-install-node 로 넣는다.
+set -eu
+
+case "$(uname -s)" in
+  Darwin)
+    if command -v brew >/dev/null 2>&1; then
+      brew install node
+      exit 0
+    fi
+    version=$(curl -fsSL https://nodejs.org/dist/index.json |
+      grep -o '"version":"v[0-9.]*"[^}]*"lts":"[A-Za-z]' | head -n 1 |
+      sed 's/"version":"\(v[0-9.]*\)".*/\1/')
+    pkg="${TMPDIR:-/tmp}/node-$version.pkg"
+    curl -fsSL -o "$pkg" "https://nodejs.org/dist/$version/node-$version.pkg"
+    echo "설치 창이 열려요. 끝까지 진행해 주세요."
+    open -W "$pkg"
+    ;;
+  MINGW* | MSYS* | CYGWIN*)
+    winget install --id OpenJS.NodeJS.LTS --exact --silent \
+      --accept-source-agreements --accept-package-agreements
+    ;;
+  *)
+    echo "이 컴퓨터에는 자동으로 깔 수 없어요. https://nodejs.org 에서 LTS 를 깔아 주세요." >&2
+    exit 2
+    ;;
+esac
